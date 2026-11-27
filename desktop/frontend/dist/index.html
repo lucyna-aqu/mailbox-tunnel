@@ -87,10 +87,10 @@
           <h1 data-i18n="setupTitle">راه‌اندازی اولیه</h1>
           <button class="lang-pill" data-lang-switch type="button" dir="ltr">EN</button>
         </div>
-        <p class="intro" data-i18n="setupIntro">آدرس صندوق شخصی خود و شناسهٔ سرور (نود) را وارد کنید. اگر روی دستگاه دیگری تنظیم کرده‌اید، کافی است کد انتقال را در کادر اول جای‌گذاری کنید.</p>
+        <p class="intro" data-i18n="setupIntro">آدرس وب‌اپ گوگل (Apps Script) و شناسهٔ سرور را وارد کنید. اگر روی دستگاه دیگری تنظیم کرده‌اید، کافی است کد انتقال را در کادر اول جای‌گذاری کنید.</p>
         <form id="settings">
           <label>
-            <span data-i18n="labelMailbox">آدرس صندوق (Apps Script) یا کد انتقال</span>
+            <span data-i18n="labelMailbox">آدرس وب‌اپ گوگل (Apps Script) یا کد انتقال</span>
             <input id="mailbox" dir="ltr" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false" required>
           </label>
           <label id="node-row">
@@ -101,7 +101,7 @@
           <p id="settings-message" class="message" hidden></p>
         </form>
         <div class="row-links">
-          <button class="text-button" data-goto="help" type="button" data-i18n="needHelp">صندوق ندارم؛ راهنمای ساخت</button>
+          <button class="text-button" data-goto="help" type="button" data-i18n="needHelp">وب‌اپ گوگل ندارم؛ راهنمای ساخت</button>
           <button id="cancel-setup" class="text-button" type="button" hidden data-i18n="cancel">انصراف</button>
         </div>
       </div>
@@ -183,7 +183,7 @@
         </section>
 
         <div class="row-links">
-          <button id="edit-setup" class="text-button strong" type="button" data-i18n="editSetup">تغییر صندوق یا سرور</button>
+          <button id="edit-setup" class="text-button strong" type="button" data-i18n="editSetup">تغییر آدرس اسکریپت یا سرور</button>
           <button id="reset" class="text-button" type="button" data-i18n="resetSettings">حذف همهٔ تنظیمات</button>
         </div>
         <div id="app-version" class="version"></div>
@@ -203,7 +203,7 @@
       <ol class="steps">
         <li data-i18n="helpStep1">وارد <code dir="ltr">script.google.com</code> شوید، یک پروژهٔ جدید بسازید و کد فایل <code dir="ltr">Code.gs</code> را بدون تغییر در آن قرار دهید.</li>
         <li data-i18n="helpStep2">از منوی <strong dir="ltr">Deploy → New deployment</strong> نوع <strong dir="ltr">Web app</strong> را انتخاب کنید، دسترسی را روی <strong dir="ltr">Anyone</strong> بگذارید و آدرس نهایی (پایان‌یافته به <code dir="ltr">/exec</code>) را کپی کنید.</li>
-        <li data-i18n="helpStep3">آدرس صندوق و شناسهٔ سرور (<code dir="ltr">mtn://…</code>) را در بخش تنظیمات وارد کرده و ذخیره کنید، سپس دکمهٔ اتصال را بزنید.</li>
+        <li data-i18n="helpStep3">آدرس وب‌اپ گوگل و شناسهٔ سرور (<code dir="ltr">mtn://…</code>) را در بخش تنظیمات وارد کرده و ذخیره کنید، سپس دکمهٔ اتصال را بزنید.</li>
         <li data-i18n="helpStep4">برای راه‌اندازی سریع روی دستگاه دیگر، «کد انتقال» را از تنظیمات کپی کرده و در کادر اول جای‌گذاری کنید.</li>
       </ol>
       <p class="note desktop-only" data-i18n="helpDesktopProxy">هنگام اتصال، پروکسی سیستم ویندوز به‌صورت خودکار تنظیم می‌شود و با قطع اتصال یا خروج، به حالت قبلی برمی‌گردد.</p>
