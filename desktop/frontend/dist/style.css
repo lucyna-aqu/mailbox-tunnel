@@ -130,6 +130,48 @@ button {
   font-weight: 700;
 }
 
+.lang-toggle {
+  margin-top: auto;
+  width: 44px;
+  height: 30px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.lang-toggle:hover,
+.lang-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.page-head h1 {
+  margin: 0;
+}
+
+.lang-pill {
+  height: 32px;
+  padding: 0 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 /* Pages */
 
 main {
@@ -285,7 +327,7 @@ body.scanning .power {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  text-align: right;
+  text-align: start;
   min-width: 0;
 }
 
@@ -305,7 +347,7 @@ body.scanning .power {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-align: right;
+  text-align: start;
 }
 
 .card.traffic {
@@ -461,6 +503,11 @@ input:focus {
   gap: 10px;
 }
 
+.code-row input {
+  flex: 1;
+  min-width: 0;
+}
+
 .code-box {
   flex: 1;
   height: 52px;
@@ -572,7 +619,7 @@ input:focus {
   padding: 0 4px;
   color: var(--muted);
   font-size: 12px;
-  text-align: right;
+  text-align: start;
 }
 
 /* Logs and help */
@@ -587,9 +634,9 @@ pre {
 }
 
 .steps {
-  margin: 0;
-  padding-right: 20px;
-  padding-left: 0;
+  margin: 0 0 18px;
+  padding-inline-start: 20px;
+  padding-inline-end: 0;
   line-height: 1.9;
 }
 

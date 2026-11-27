@@ -11,28 +11,29 @@
     <img class="logo" src="logo.png" alt="Mailbox Tunnel">
     <button class="nav active" data-page="home" type="button">
       <svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg>
-      <span>اتصال</span>
+      <span data-i18n="navHome">اتصال</span>
     </button>
     <button class="nav" data-page="settings" type="button">
       <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
-      <span>تنظیمات</span>
+      <span data-i18n="navSettings">تنظیمات</span>
     </button>
     <button class="nav" data-page="logs" type="button">
       <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/></svg>
-      <span>گزارش‌ها</span>
+      <span data-i18n="navLogs">گزارش‌ها</span>
     </button>
     <button class="nav" data-page="help" type="button">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.7.3-1.2 1-1.2 1.7v.6"/><path d="M12 17.2v.1"/></svg>
-      <span>راهنما</span>
+      <span data-i18n="navHelp">راهنما</span>
     </button>
+    <button id="lang-toggle" class="lang-toggle desktop-only" type="button" dir="ltr" title="Switch language">EN</button>
   </nav>
 
   <main>
     <section id="page-home" class="page active">
       <div id="update-banner" class="update-banner" hidden>
         <svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
-        <span class="update-text">نسخهٔ تازه آماده است: <span id="update-version" dir="ltr"></span></span>
-        <button id="open-update" class="text-button strong" type="button">دانلود</button>
+        <span class="update-text"><span data-i18n="updateAvailable">نسخهٔ جدید آماده است:</span> <span id="update-version" dir="ltr"></span></span>
+        <button id="open-update" class="text-button strong" type="button" data-i18n="download">دانلود</button>
       </div>
       <div class="hero">
         <button id="power" class="power" type="button" aria-label="Connect">
@@ -41,39 +42,39 @@
       </div>
 
       <div class="status">
-        <div id="status-text" class="status-text" dir="ltr">Not connected</div>
-        <div id="proxy" class="status-detail" dir="ltr">Press to connect</div>
+        <div id="status-text" class="status-text">قطع است</div>
+        <div id="proxy" class="status-detail">برای اتصال کلیک کنید</div>
       </div>
       <p id="error" class="error" hidden></p>
 
       <div class="cards">
         <button class="card link-card" data-goto="settings" type="button">
-          <div class="card-label">Node</div>
-          <div id="node" class="card-value" dir="ltr">Not set</div>
+          <div class="card-label" data-i18n="cardNode">سرور (نود)</div>
+          <div id="node" class="card-value" dir="ltr">—</div>
         </button>
         <div class="card">
-          <div class="card-label">Route</div>
-          <div id="route" class="card-value" dir="ltr">Google</div>
+          <div class="card-label" data-i18n="cardRoute">مسیر</div>
+          <div id="route" class="card-value">گوگل</div>
         </div>
         <div class="card">
-          <div class="card-label">Time</div>
+          <div class="card-label" data-i18n="cardTime">مدت اتصال</div>
           <div id="timer" class="card-value" dir="ltr">—</div>
         </div>
         <div class="card">
-          <div class="card-label">Ping</div>
+          <div class="card-label" data-i18n="cardPing">پینگ</div>
           <div id="ping" class="card-value" dir="ltr">—</div>
         </div>
         <div class="card traffic">
           <div>
-            <div class="card-label">Download</div>
+            <div class="card-label" data-i18n="cardDown">دانلود</div>
             <div id="rate-down" class="card-value" dir="ltr">0 B/s</div>
           </div>
           <div>
-            <div class="card-label">Upload</div>
+            <div class="card-label" data-i18n="cardUp">آپلود</div>
             <div id="rate-up" class="card-value" dir="ltr">0 B/s</div>
           </div>
           <div>
-            <div class="card-label">Total</div>
+            <div class="card-label" data-i18n="cardTotal">مصرف این نشست</div>
             <div id="total" class="card-value" dir="ltr">0 KB</div>
           </div>
         </div>
@@ -82,118 +83,132 @@
 
     <section id="page-settings" class="page">
       <div id="setup-view">
-        <h1>راه‌اندازی</h1>
-        <p class="intro">آدرس صندوق خودتان و رشتهٔ نود را بچسبانید. اگر روی دستگاه دیگری راه‌اندازی کرده‌اید، کد راه‌اندازی آن را در Mailbox بچسبانید.</p>
+        <div class="page-head">
+          <h1 data-i18n="setupTitle">راه‌اندازی اولیه</h1>
+          <button class="lang-pill" data-lang-switch type="button" dir="ltr">EN</button>
+        </div>
+        <p class="intro" data-i18n="setupIntro">آدرس صندوق شخصی خود و شناسهٔ سرور (نود) را وارد کنید. اگر روی دستگاه دیگری تنظیم کرده‌اید، کافی است کد انتقال را در کادر اول جای‌گذاری کنید.</p>
         <form id="settings">
-          <label>Mailbox
+          <label>
+            <span data-i18n="labelMailbox">آدرس صندوق (Apps Script) یا کد انتقال</span>
             <input id="mailbox" dir="ltr" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false" required>
           </label>
-          <label id="node-row">Node
+          <label id="node-row">
+            <span data-i18n="labelNode">شناسهٔ سرور (نود)</span>
             <input id="node-input" dir="ltr" placeholder="mtn://…" autocomplete="off" spellcheck="false">
           </label>
-          <button id="save" class="primary" type="submit">ذخیره</button>
+          <button id="save" class="primary" type="submit" data-i18n="save">ذخیره و بررسی</button>
           <p id="settings-message" class="message" hidden></p>
         </form>
         <div class="row-links">
-          <button class="text-button" data-goto="help" type="button">صندوق ندارم؛ چطور بسازم؟</button>
-          <button id="cancel-setup" class="text-button" type="button" hidden>انصراف</button>
+          <button class="text-button" data-goto="help" type="button" data-i18n="needHelp">صندوق ندارم؛ راهنمای ساخت</button>
+          <button id="cancel-setup" class="text-button" type="button" hidden data-i18n="cancel">انصراف</button>
         </div>
       </div>
 
       <div id="settings-view" hidden>
-        <h1>تنظیمات</h1>
+        <div class="page-head">
+          <h1 data-i18n="settingsTitle">تنظیمات</h1>
+          <button class="lang-pill" data-lang-switch type="button" dir="ltr">EN</button>
+        </div>
 
         <section class="panel desktop-only">
-          <h2>مسیر ترجیحی</h2>
-          <div class="segmented" role="group" aria-label="مسیر ترجیحی">
-            <button id="prefer-google" type="button" dir="ltr">Google</button>
-            <button id="prefer-relay" type="button" dir="ltr">GitHub relay</button>
+          <h2 data-i18n="preferRouteTitle">مسیر اصلی اتصال</h2>
+          <div class="segmented" role="group" aria-label="Preferred route">
+            <button id="prefer-google" type="button" data-i18n="routeGoogle">گوگل</button>
+            <button id="prefer-relay" type="button" data-i18n="routeRelay">رلهٔ پشتیبان</button>
           </div>
           <p id="prefer-note" class="note"></p>
         </section>
 
         <section class="panel desktop-only">
           <div class="panel-head">
-            <h2>رلهٔ گیتهاب</h2>
-            <span id="backup-current" class="badge" dir="ltr">Not set up</span>
+            <h2 data-i18n="relayTitle">مسیر پشتیبان (رله)</h2>
+            <span id="backup-current" class="badge">تنظیم نشده</span>
           </div>
-          <p class="note">مسیر پشتیبان و سریع‌تر، در حساب GitHub خودتان. ماهی ۶۰ ساعت رایگان است و فقط وقتی لازم باشد روشن می‌شود.</p>
-          <button id="relay-setup" class="secondary" type="button">راه‌اندازی با حساب GitHub</button>
+          <p class="note" data-i18n="relayDesc">در صورت اختلال در مسیر گوگل، برنامه به‌صورت خودکار به رلهٔ پشتیبان متصل می‌شود.</p>
+          <button id="relay-setup" class="secondary" type="button" data-i18n="relaySetupBtn">راه‌اندازی خودکار با GitHub</button>
           <div id="relay-progress" class="relay-progress" hidden>
             <div id="relay-code-row" hidden>
-              <p class="note">این کد را در صفحهٔ GitHub که باز شد وارد کنید:</p>
+              <p class="note" data-i18n="relayCodeHint">این کد را در صفحهٔ GitHub که باز شد وارد کنید:</p>
               <div class="code-row">
                 <div id="relay-code" class="code-box" dir="ltr"></div>
-                <button id="relay-copy" class="secondary" type="button">کپی</button>
+                <button id="relay-copy" class="secondary" type="button" data-i18n="copy">کپی</button>
               </div>
-              <p class="note small">صفحه باز نشد؟ <span id="relay-url" dir="ltr"></span></p>
+              <p class="note small"><span data-i18n="relayUrlHint">اگر صفحه باز نشد، این آدرس را باز کنید:</span> <span id="relay-url" dir="ltr"></span></p>
             </div>
             <p id="relay-step" class="note"></p>
-            <button id="relay-cancel" class="text-button" type="button">انصراف</button>
+            <button id="relay-cancel" class="text-button" type="button" data-i18n="cancel">انصراف</button>
           </div>
-          <button id="relay-remove" class="text-button" type="button" hidden>حذف رله</button>
+          <button id="relay-remove" class="text-button" type="button" hidden data-i18n="relayRemove">حذف رله</button>
           <details id="relay-manual" class="manual">
-            <summary>وارد کردن دستی رشتهٔ رله</summary>
-            <input id="backup-input" dir="ltr" placeholder="mtn://… (empty to remove)" autocomplete="off" spellcheck="false">
-            <button id="save-backup" class="secondary" type="button">ذخیرهٔ رله</button>
+            <summary data-i18n="relayManual">وارد کردن دستی آدرس رله</summary>
+            <input id="backup-input" dir="ltr" placeholder="mtn://…" autocomplete="off" spellcheck="false">
+            <button id="save-backup" class="secondary" type="button" data-i18n="saveRelay">ذخیرهٔ رله</button>
           </details>
           <p id="backup-message" class="message" hidden></p>
         </section>
 
         <section class="panel">
           <div class="panel-head">
-            <h2>راه رسیدن به گوگل</h2>
+            <h2 data-i18n="googleRouteTitle">مسیر اتصال به گوگل</h2>
           </div>
           <div id="route-current" class="note" dir="ltr"></div>
-          <button id="scan" class="secondary" type="button">پیدا کردن بهترین راه روی این شبکه</button>
+          <button id="scan" class="secondary" type="button" data-i18n="scanBtn">اسکن و انتخاب سریع‌ترین مسیر</button>
           <p id="scan-message" class="message" hidden></p>
         </section>
 
         <section class="panel">
           <label class="check">
             <input id="auto-connect" type="checkbox">
-            وقتی برنامه باز شد، خودش وصل شود
+            <span data-i18n="autoConnect">اتصال خودکار هنگام باز شدن برنامه</span>
           </label>
           <label class="check desktop-only">
             <input id="env-proxy" type="checkbox">
-            ابزارهای خط فرمان هم از تونل بروند
+            <span data-i18n="envProxy">تنظیم پروکسی برای ابزارهای ترمینال (git، npm و…)</span>
           </label>
-          <p class="note small desktop-only">از اتصال بعدی اعمال می‌شود. ترمینال‌هایی که از قبل باز بوده‌اند تنظیم قبلی را نگه می‌دارند.</p>
+          <p class="note small desktop-only" data-i18n="envProxyNote">از اتصال بعدی اعمال می‌شود و روی پنجره‌های ترمینال جدید اثر می‌گذارد.</p>
         </section>
 
         <section class="panel">
           <div class="panel-head">
-            <h2>دستگاه دیگر</h2>
+            <h2 data-i18n="transferTitle">انتقال به دستگاه دیگر</h2>
           </div>
-          <p class="note">کد راه‌اندازی را روی گوشی یا کامپیوتر دیگر بچسبانید. این کد صندوق شما را باز می‌کند؛ به کسی ندهید.</p>
-          <button id="show-setup-code" class="secondary" type="button">نمایش کد راه‌اندازی</button>
-          <input id="setup-code" dir="ltr" readonly hidden>
+          <p class="note" data-i18n="transferDesc">با این کد می‌توانید تنظیمات را روی گوشی یا کامپیوتر دیگر در یک مرحله وارد کنید. این کد محرمانه است؛ آن را با دیگران به اشتراک نگذارید.</p>
+          <button id="show-setup-code" class="secondary" type="button" data-i18n="showSetupCode">نمایش کد انتقال</button>
+          <div id="setup-code-row" class="code-row" hidden>
+            <input id="setup-code" dir="ltr" readonly>
+            <button id="copy-setup-code" class="secondary" type="button" data-i18n="copy">کپی</button>
+          </div>
         </section>
 
         <div class="row-links">
-          <button id="edit-setup" class="text-button strong" type="button">تغییر Mailbox یا Node</button>
-          <button id="reset" class="text-button" type="button">پاک کردن همهٔ تنظیمات</button>
+          <button id="edit-setup" class="text-button strong" type="button" data-i18n="editSetup">تغییر صندوق یا سرور</button>
+          <button id="reset" class="text-button" type="button" data-i18n="resetSettings">حذف همهٔ تنظیمات</button>
         </div>
         <div id="app-version" class="version"></div>
       </div>
     </section>
 
     <section id="page-logs" class="page">
-      <h1>گزارش‌ها</h1>
+      <div class="page-head">
+        <h1 data-i18n="logsTitle">گزارش‌ها</h1>
+        <button id="copy-logs" class="text-button" type="button" data-i18n="copyLogs">کپی گزارش</button>
+      </div>
       <pre id="log" dir="ltr"></pre>
     </section>
 
     <section id="page-help" class="page">
-      <h1>راهنما</h1>
+      <h1 data-i18n="helpTitle">راهنمای استفاده</h1>
       <ol class="steps">
-        <li><code dir="ltr">Code.gs</code> را بدون هیچ تغییری در حساب Google خودتان به‌صورت Web app دیپلوی کنید و آدرس آن را کپی کنید.</li>
-        <li>رشتهٔ نود (<code dir="ltr">mtn://…</code>) را از نودی که به آن اعتماد دارید بگیرید.</li>
-        <li>هر دو را در تنظیمات بچسبانید و دکمهٔ اتصال را بزنید.</li>
-        <li>برای دستگاه دیگر، به‌جای این‌ها کد راه‌اندازی را از تنظیمات بچسبانید.</li>
+        <li data-i18n="helpStep1">وارد <code dir="ltr">script.google.com</code> شوید، یک پروژهٔ جدید بسازید و کد فایل <code dir="ltr">Code.gs</code> را بدون تغییر در آن قرار دهید.</li>
+        <li data-i18n="helpStep2">از منوی <strong dir="ltr">Deploy → New deployment</strong> نوع <strong dir="ltr">Web app</strong> را انتخاب کنید، دسترسی را روی <strong dir="ltr">Anyone</strong> بگذارید و آدرس نهایی (پایان‌یافته به <code dir="ltr">/exec</code>) را کپی کنید.</li>
+        <li data-i18n="helpStep3">آدرس صندوق و شناسهٔ سرور (<code dir="ltr">mtn://…</code>) را در بخش تنظیمات وارد کرده و ذخیره کنید، سپس دکمهٔ اتصال را بزنید.</li>
+        <li data-i18n="helpStep4">برای راه‌اندازی سریع روی دستگاه دیگر، «کد انتقال» را از تنظیمات کپی کرده و در کادر اول جای‌گذاری کنید.</li>
       </ol>
-      <p class="note desktop-only">وقتی وصل هستید، پروکسی ویندوز به تونل اشاره می‌کند و با قطع اتصال یا خروج از برنامه به حالت قبل برمی‌گردد.</p>
-      <p class="note desktop-only">بستن پنجره برنامه را نمی‌بندد؛ برنامه کنار ساعت می‌ماند. برای خروج، روی آیکون کنار ساعت کلیک کنید و «خروج» را بزنید.</p>
-      <p class="note android-only">وقتی وصل هستید، کل گوشی از طریق VPN اندروید از تونل استفاده می‌کند.</p>
+      <p class="note desktop-only" data-i18n="helpDesktopProxy">هنگام اتصال، پروکسی سیستم ویندوز به‌صورت خودکار تنظیم می‌شود و با قطع اتصال یا خروج، به حالت قبلی برمی‌گردد.</p>
+      <p class="note desktop-only" data-i18n="helpDesktopTray">با بستن پنجره، برنامه در پس‌زمینه (کنار ساعت) فعال می‌ماند. برای خروج کامل، روی آیکون کنار ساعت کلیک راست کرده و «خروج» را بزنید.</p>
+      <p class="note android-only" data-i18n="helpAndroidVpn">هنگام اتصال، تمام ترافیک دستگاه از طریق سرویس VPN اندروید به‌صورت امن از تونل عبور می‌کند.</p>
     </section>
   </main>
   <script src="bridge.js"></script>
