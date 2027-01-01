@@ -4,7 +4,7 @@
 [![Go Version](https://img.shields.io/badge/Go-1.27+-00ADD8.svg)](go.mod)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android%20%7C%20Linux%20%7C%20Docker-brightgreen.svg)](#building-from-source)
 
-🇺🇸 **English** &nbsp;|&nbsp; [🇮🇷 فارسی](README.fa.md)
+🇺🇸 **English** &nbsp;|&nbsp; [🇮🇷 فارسی](README.fa.md) &nbsp;|&nbsp; [🧭 Interactive Setup Guide](https://lucyna-aqu.github.io/mailbox-tunnel/)
 
 **A censorship-resistant TCP tunnel that uses Google Apps Script's `CacheService` as an encrypted, asynchronous mailbox.**
 

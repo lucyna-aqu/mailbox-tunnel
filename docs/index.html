@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mailbox Tunnel — راهنمای تعاملی راه‌اندازی</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2333;
+      --border: #263248;
+      --text: #e6edf7;
+      --muted: #93a4bd;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #131f33 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-2); border-color: #3b4d6b; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .downloads {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      transition: 0.15s ease;
+    }
+    .dl-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .dl-card strong { font-size: 1rem; }
+    .dl-card span { color: var(--muted); font-size: 0.85rem; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab {
+      flex: 1 1 170px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s ease;
+    }
+    .tab.active {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .step h2 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+    .step p, .step li { color: #cfd9e8; font-size: 0.94rem; }
+    .step ol, .step ul { margin: 8px 0; padding-inline-start: 22px; }
+    .note {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+    .note-green {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+    .code-box {
+      position: relative;
+      background: #090d14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.86rem;
+      color: #d6e4ff;
+    }
+    .code-box pre { margin: 0; white-space: pre-wrap; word-break: break-all; }
+    .copy-btn {
+      margin-top: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+    .tool-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #090d14;
+      color: var(--text);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.86rem;
+      direction: ltr;
+      text-align: left;
+    }
+    input[type="text"]:focus { outline: none; border-color: var(--accent); }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: #60a5fa; text-decoration: none; }
+    [data-lang] { display: none; }
+    html[lang="fa"] [data-lang="fa"] { display: revert; }
+    html[lang="en"] [data-lang="en"] { display: revert; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Mailbox Tunnel</h1>
+        <p data-lang="fa">راهنمای تعاملی و گام‌به‌گام راه‌اندازی — برای کاربران عادی و مدیران سرور</p>
+        <p data-lang="en">Interactive Step-by-Step Setup Guide — for Users &amp; Node Operators</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="langToggle" type="button">🇺🇸 English</button>
+        <a class="btn" href="https://github.com/lucyna-aqu/mailbox-tunnel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <section class="downloads">
+      <a class="dl-card" href="https://github.com/lucyna-aqu/mailbox-tunnel/releases/latest/download/mailbox-tunnel-desktop-windows-amd64.exe">
+        <strong data-lang="fa">⬇️ دانلود نسخهٔ ویندوز</strong>
+        <strong data-lang="en">⬇️ Download Windows App</strong>
+        <span>mailbox-tunnel-desktop-windows-amd64.exe</span>
+      </a>
+      <a class="dl-card" href="https://github.com/lucyna-aqu/mailbox-tunnel/releases/latest/download/mailbox-tunnel-android.apk">
+        <strong data-lang="fa">⬇️ دانلود نسخهٔ اندروید (APK)</strong>
+        <strong data-lang="en">⬇️ Download Android (APK)</strong>
+        <span>mailbox-tunnel-android.apk</span>
+      </a>
+      <a class="dl-card" href="https://github.com/lucyna-aqu/mailbox-tunnel/blob/main/apps_script/Code.gs" target="_blank" rel="noopener">
+        <strong data-lang="fa">📄 مشاهدهٔ کد Code.gs</strong>
+        <strong data-lang="en">📄 View Code.gs Script</strong>
+        <span>apps_script/Code.gs</span>
+      </a>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="user" type="button">
+        <span data-lang="fa">۱. کاربر عادی (اتصال)</span>
+        <span data-lang="en">1. User Setup</span>
+      </button>
+      <button class="tab" data-tab="mtc" type="button">
+        <span data-lang="fa">۲. دستگاه دوم (mtc://)</span>
+        <span data-lang="en">2. Second Device (mtc://)</span>
+      </button>
+      <button class="tab" data-tab="vps" type="button">
+        <span data-lang="fa">۳. میزبان سرور (VPS)</span>
+        <span data-lang="en">3. Host on VPS</span>
+      </button>
+      <button class="tab" data-tab="gha" type="button">
+        <span data-lang="fa">۴. GitHub Actions</span>
+        <span data-lang="en">4. GitHub Actions</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: USER -->
+    <section class="panel active" id="panel-user">
+      <div class="step">
+        <div class="step-head">
+          <span class="badge">1</span>
+          <h2 data-lang="fa">استقرار وب‌اپ گوگل شخصی (رایگان — ۲ دقیقه)</h2>
+          <h2 data-lang="en">Deploy Your Personal Google Web App (Free — 2 min)</h2>
+        </div>
+        <ol data-lang="fa">
+          <li>وارد <a href="https://script.google.com" target="_blank" rel="noopener" style="color:#60a5fa">script.google.com</a> شوید و روی <strong>New project</strong> کلیک کنید.</li>
+          <li>کد پیش‌فرض را پاک کنید و تمام محتوای <a href="https://raw.githubusercontent.com/lucyna-aqu/mailbox-tunnel/main/apps_script/Code.gs" target="_blank" rel="noopener" style="color:#60a5fa">Code.gs</a> را جایگزین آن کنید.</li>
+          <li>خط <code>const AUTH_KEY = "";</code> را <strong>خالی بگذارید</strong> (برنامه خودش کلید امن می‌سازد).</li>
+          <li>روی <strong>Deploy → New deployment</strong> بزنید، نوع را روی <strong>Web app</strong> بگذارید:
+            <ul>
+              <li><strong>Execute as:</strong> <code>Me</code></li>
+              <li><strong>Who has access:</strong> <code>Anyone</code></li>
+            </ul>
+          </li>
+          <li>روی <strong>Deploy</strong> بزنید، دسترسی گوگل را تأیید کنید و آدرس نهایی را که به <code>/exec</code> ختم می‌شود کپی کنید.</li>
+        </ol>
+        <ol data-lang="en">
+          <li>Open <a href="https://script.google.com" target="_blank" rel="noopener" style="color:#60a5fa">script.google.com</a> and click <strong>New project</strong>.</li>
+          <li>Replace the default code with the full contents of <a href="https://raw.githubusercontent.com/lucyna-aqu/mailbox-tunnel/main/apps_script/Code.gs" target="_blank" rel="noopener" style="color:#60a5fa">Code.gs</a>.</li>
+          <li>Leave <code>const AUTH_KEY = "";</code> <strong>empty</strong> — the app automatically claims it with a random key.</li>
+          <li>Click <strong>Deploy → New deployment</strong> → <strong>Web app</strong> (Execute as: <code>Me</code>, Who has access: <code>Anyone</code>).</li>
+          <li>Authorize and copy the <strong>Web app URL</strong> ending in <code>/exec</code> (never <code>/dev</code>).</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="badge">2</span>
+          <h2 data-lang="fa">وارد کردن نشانی‌ها و اتصال</h2>
+          <h2 data-lang="en">Paste &amp; Connect</h2>
+        </div>
+        <p data-lang="fa">برنامهٔ ویندوز یا اندروید را از کارت‌های بالا دانلود و اجرا کنید. در فیلد اول <strong>آدرس وب‌اپ گوگل (`/exec`)</strong> و در فیلد دوم <strong>نشانی نود (`mtn://...`)</strong> که از میزبان دریافت کرده‌اید را وارد کرده و روی <strong>Connect</strong> بزنید.</p>
+        <p data-lang="en">Open the Windows or Android app, paste your personal <strong>Web app URL (`/exec`)</strong> in the first box and the shared <strong>node string (`mtn://...`)</strong> in the second box, then click <strong>Connect</strong>.</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: SECOND DEVICE (MTC) -->
+    <section class="panel" id="panel-mtc">
+      <div class="step">
+        <div class="step-head">
+          <span class="badge">1</span>
+          <h2 data-lang="fa">انتقال تنظیمات از دستگاه اول به دستگاه دوم (کد mtc://)</h2>
+          <h2 data-lang="en">Transfer Setup to a Second Device (mtc:// Setup Code)</h2>
+        </div>
+        <p data-lang="fa">اگر همان آدرس `/exec` را مستقیم روی گوشی وارد کنید، خطای <strong>«این وب‌اپ به دستگاه دیگری تعلق دارد»</strong> نمایش داده می‌شود؛ زیرا دستگاه اول آن را قفل کرده است.</p>
+        <p data-lang="en">Pasting the raw <code>/exec</code> URL on a second device shows <em>"This mailbox already belongs to another device"</em> because the first device claimed it with a secret key.</p>
+        <ol data-lang="fa">
+          <li>در دستگاه اول (مثلاً ویندوز) وارد <strong>Settings (تنظیمات)</strong> شوید و روی <strong>Copy setup code</strong> کلیک کنید.</li>
+          <li>در دستگاه دوم (مثلاً اندروید)، کد کپی‌شده (با پیشوند <code>mtc://</code>) را در <strong>فیلد اول</strong> وارد و ذخیره کنید (فیلد دوم را خالی بگذارید).</li>
+        </ol>
+        <ol data-lang="en">
+          <li>On your first device, open <strong>Settings</strong> and click <strong>Copy setup code</strong> (starts with <code>mtc://</code>).</li>
+          <li>On your second device, paste that <code>mtc://...</code> code into the <strong>first field</strong> and save (leave the second field empty).</li>
+        </ol>
+        <div class="note" data-lang="fa">
+          <strong>اتصال هم‌زمان:</strong> هر وب‌اپ گوگل در هر لحظه یک دستگاه را وصل نگه می‌دارد. برای اتصال هم‌زمان گوشی و کامپیوتر، یک پروژهٔ دوم در Apps Script بسازید.<br />
+          <strong>از دست رفتن دستگاه اول:</strong> وارد پروژهٔ خود در <code>script.google.com</code> شوید، تابع <code>forgetKey</code> را اجرا (Run) کنید و دوباره تنظیم کنید.
+        </div>
+        <div class="note" data-lang="en">
+          <strong>Simultaneous devices:</strong> One Apps Script deployment supports one active session at a time. Deploy a second Apps Script project for concurrent devices.<br />
+          <strong>Lost first device:</strong> Run the <code>forgetKey</code> function inside your Apps Script editor to reset ownership.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: VPS HOST -->
+    <section class="panel" id="panel-vps">
+      <div class="step">
+        <div class="step-head">
+          <span class="badge">1</span>
+          <h2 data-lang="fa">تولید کلید امن AUTH_KEY و استقرار وب‌اپ نود</h2>
+          <h2 data-lang="en">Generate AUTH_KEY &amp; Deploy Node Registration Web App</h2>
+        </div>
+        <p data-lang="fa">یک پروژهٔ جدید در <code>script.google.com</code> با کد <code>Code.gs</code> بسازید، اما این بار خط <code>const AUTH_KEY = "";</code> را با کلید زیر پر کرده و به‌صورت Web app (Anyone) دیپلوی کنید:</p>
+        <p data-lang="en">Deploy a new <code>Code.gs</code> project as a Web app (Anyone), setting <code>const AUTH_KEY = "...";</code> to a strong 32+ char key:</p>
+        <div class="code-box"><pre id="genKeyOut">Click Generate...</pre></div>
+        <button class="btn btn-primary copy-btn" id="btnGenKey" type="button">
+          <span data-lang="fa">تولید کلید تصادفی جدید</span>
+          <span data-lang="en">Generate Random AUTH_KEY</span>
+        </button>
+        <button class="btn copy-btn" data-copy="genKeyOut" type="button">
+          <span data-lang="fa">کپی کلید</span>
+          <span data-lang="en">Copy Key</span>
+        </button>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="badge">2</span>
+          <h2 data-lang="fa">اجرای اسکریپت نصب خودکار روی سرور لینوکس</h2>
+          <h2 data-lang="en">Run the One-Line Linux VPS Installer</h2>
+        </div>
+        <p data-lang="fa">حتی یک سرور ۵۱۲ مگابایتی یا NAT بدون هیچ پورت باز کافی است. روی سرور لینوکس اجرا کنید:</p>
+        <p data-lang="en">Works on any 512 MB / NAT / IPv6 Linux VPS with zero open inbound ports:</p>
+        <div class="code-box"><pre id="vpsCmd">curl -fsSL https://raw.githubusercontent.com/lucyna-aqu/mailbox-tunnel/main/scripts/install-node.sh | sudo bash</pre></div>
+        <button class="btn copy-btn" data-copy="vpsCmd" type="button">
+          <span data-lang="fa">کپی دستور نصب</span>
+          <span data-lang="en">Copy Installer Command</span>
+        </button>
+        <div class="note note-green" data-lang="fa">
+          اسکریپت نشانی `/exec` و `AUTH_KEY` را می‌پرسد، کلید X25519 می‌سازد، سرویس `systemd` را فعال می‌کند و در پایان رشتهٔ آمادهٔ `mtn://...` را چاپ می‌کند.
+        </div>
+        <div class="note note-green" data-lang="en">
+          The script prompts for your `/exec` URL and `AUTH_KEY`, generates the X25519 node key, enables the `systemd` service, and prints your shareable `mtn://...` string.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GITHUB ACTIONS -->
+    <section class="panel" id="panel-gha">
+      <div class="step">
+        <div class="step-head">
+          <span class="badge">1</span>
+          <h2 data-lang="fa">مراحل راه‌اندازی روی GitHub Actions</h2>
+          <h2 data-lang="en">GitHub Actions Node Setup</h2>
+        </div>
+        <div class="note" data-lang="fa">
+          <strong>هشدار:</strong> اجرای دائمی ۲۴ ساعتهٔ تانل روی GitHub Actions ممکن است با قوانین استفادهٔ مجاز گیت‌هاب (AUP) مغایرت داشته باشد. برای استفادهٔ بلندمدت از VPS استفاده کنید.
+        </div>
+        <div class="note" data-lang="en">
+          <strong>Warning:</strong> Running 24/7 tunnel workloads on GitHub Actions violates GitHub AUP and risks account suspension. Prefer a VPS for permanent nodes.
+        </div>
+        <ol data-lang="fa">
+          <li>مخزن را به‌صورت <strong>Public</strong> روی حساب خود <strong>Fork</strong> کنید.</li>
+          <li>وب‌اپ نود را مطابق تب VPS با یک <code>AUTH_KEY</code> قوی دیپلوی کنید.</li>
+          <li>با دستور <code>./mailbox-tunnel -mode keygen</code> یک جفت کلید بسازید (<code>node key</code> خصوصی و <code>public key</code> عمومی).</li>
+          <li>در مسیر <strong>Settings → Secrets and variables → Actions</strong> سه Secret بسازید: <code>MAILBOX_DEPLOYMENT_ID</code>، <code>MAILBOX_AUTH_KEY</code> و <code>MAILBOX_NODE_KEY</code>.</li>
+          <li>در تب <strong>Actions → tunnel node → Run workflow</strong> مقادیر <code>minutes: 350</code> و <code>chain: true</code> را اجرا کرده و <strong>node watchdog</strong> را فعال نمایید.</li>
+        </ol>
+        <ol data-lang="en">
+          <li><strong>Fork</strong> the repository as a <strong>Public</strong> repo.</li>
+          <li>Deploy a node Web app with a strong <code>AUTH_KEY</code> (see VPS tab).</li>
+          <li>Run <code>./mailbox-tunnel -mode keygen</code> locally to get a private <code>node key</code> and <code>public key</code>.</li>
+          <li>Add 3 repository secrets under <strong>Settings → Secrets and variables → Actions</strong>: <code>MAILBOX_DEPLOYMENT_ID</code>, <code>MAILBOX_AUTH_KEY</code>, <code>MAILBOX_NODE_KEY</code>.</li>
+          <li>Run <strong>Actions → tunnel node</strong> (<code>minutes: 350</code>, <code>chain: true</code>) and enable <strong>node watchdog</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="badge">2</span>
+          <h2 data-lang="fa">ابزار ساخت خودکار نشانی نود (mtn://)</h2>
+          <h2 data-lang="en">Interactive mtn:// Node String Builder</h2>
+        </div>
+        <div class="tool-grid">
+          <div>
+            <label data-lang="fa">نشانی وب‌اپ نود (/exec) یا Deployment ID</label>
+            <label data-lang="en">Node Web App URL (/exec) or Deployment ID</label>
+            <input type="text" id="inDep" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+          </div>
+          <div>
+            <label>AUTH_KEY</label>
+            <input type="text" id="inAuth" placeholder="Your node AUTH_KEY from Code.gs" />
+          </div>
+          <div>
+            <label data-lang="fa">کلید عمومی (public key از خروجی keygen — نه کلید خصوصی!)</label>
+            <label data-lang="en">Public key (from -mode keygen — NOT the private key!)</label>
+            <input type="text" id="inPub" placeholder="Base64url public key" />
+          </div>
+        </div>
+        <div class="code-box"><pre id="mtnOut">mtn://...</pre></div>
+        <button class="btn btn-primary copy-btn" data-copy="mtnOut" type="button">
+          <span data-lang="fa">کپی نشانی mtn://</span>
+          <span data-lang="en">Copy mtn:// String</span>
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <span data-lang="fa">مستندات فنی کامل: <a href="https://github.com/lucyna-aqu/mailbox-tunnel/blob/main/README.fa.md">README.fa.md</a> &nbsp;|&nbsp; <a href="https://github.com/lucyna-aqu/mailbox-tunnel/blob/main/README.md">README.md</a></span>
+      <span data-lang="en">Full technical docs: <a href="https://github.com/lucyna-aqu/mailbox-tunnel/blob/main/README.md">README.md</a> &nbsp;|&nbsp; <a href="https://github.com/lucyna-aqu/mailbox-tunnel/blob/main/README.fa.md">README.fa.md</a></span>
+    </footer>
+  </div>
+
+  <script>
+    // Language toggle
+    const html = document.documentElement;
+    const langBtn = document.getElementById("langToggle");
+    function setLang(lang) {
+      html.lang = lang;
+      html.dir = lang === "fa" ? "rtl" : "ltr";
+      langBtn.textContent = lang === "fa" ? "🇺🇸 English" : "🇮🇷 فارسی";
+    }
+    langBtn.addEventListener("click", () => setLang(html.lang === "fa" ? "en" : "fa"));
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Random AUTH_KEY generator
+    function genKey() {
+      const bytes = new Uint8Array(32);
+      crypto.getRandomValues(bytes);
+      let s = btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      document.getElementById("genKeyOut").textContent = s;
+    }
+    document.getElementById("btnGenKey").addEventListener("click", genKey);
+    genKey();
+
+    // Live mtn:// builder
+    function updateMtn() {
+      let dep = document.getElementById("inDep").value.trim();
+      const m = dep.match(/\/macros\/(?:[^/]+\/)?s\/([A-Za-z0-9_-]{20,})\/exec/);
+      if (m) dep = m[1];
+      const auth = document.getElementById("inAuth").value.trim();
+      const pub = document.getElementById("inPub").value.trim();
+      document.getElementById("mtnOut").textContent = (dep && auth && pub)
+        ? `mtn://${dep}/${auth}#${pub}`
+        : "mtn://<DEPLOYMENT_ID>/<AUTH_KEY>#<PUBLIC_KEY>";
+    }
+    ["inDep", "inAuth", "inPub"].forEach((id) => document.getElementById(id).addEventListener("input", updateMtn));
+
+    // Copy buttons
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = document.getElementById(btn.dataset.copy).textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.innerHTML;
+          btn.textContent = html.lang === "fa" ? "کپی شد ✓" : "Copied ✓";
+          setTimeout(() => (btn.innerHTML = orig), 1400);
+        } catch {}
+      });
+    });
+  </script>
+</body>
+</html>
