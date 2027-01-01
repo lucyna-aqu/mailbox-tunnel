@@ -3,6 +3,9 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Go Version](https://img.shields.io/badge/Go-1.27+-00ADD8.svg)](go.mod)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android%20%7C%20Linux%20%7C%20Docker-brightgreen.svg)](#building-from-source)
+[![راهنمای فارسی](https://img.shields.io/badge/%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-Persian%20Guide-orange.svg)](README.fa.md)
+
+> **راهنمای فارسی:** برای مطالعهٔ مستندات کامل نصب و راه‌اندازی (کاربران ویندوز و اندروید، انتقال تنظیمات با `mtc://`، نصب خودکار روی VPS و راه‌اندازی در GitHub Actions) به [**README.fa.md**](README.fa.md) مراجعه کنید.
 
 **A censorship-resistant TCP tunnel that uses Google Apps Script's `CacheService` as an encrypted, asynchronous mailbox.**
 
@@ -30,6 +33,14 @@ The client and exit node **never connect directly to each other**. Both ends onl
 ---
 
 ## Quick Start (For Users)
+
+Before starting, note the 3 different strings used by Mailbox Tunnel:
+
+| String | Format | Purpose |
+| :--- | :--- | :--- |
+| **Personal Web App URL** | `https://script.google.com/macros/s/.../exec` | Your own free Google Apps Script mailbox (first device setup) |
+| **Node string (`mtn://`)** | `mtn://<deployment>/<key>#<pubkey>` | Shared exit node address provided by a host |
+| **Setup code (`mtc://`)** | `mtc://eyJkIjoi...` | One-paste backup/transfer code copied from **Settings** to add a second device (e.g., PC → Android) without getting a *"belongs to another device"* error |
 
 You need two things to connect:
 1. **Your personal Apps Script Web App URL** (free, takes ~2 minutes with any Google account).
@@ -94,7 +105,17 @@ A single lightweight node (even **512 MB RAM**, **NAT IPv4**, or **IPv6-only**) 
 
 ### 2. Run the Node
 
-#### Option A: Docker Compose (Recommended for 1 GB+ VPS)
+#### Option A: One-Line Linux VPS Installer (Recommended — 512 MB / NAT VPS)
+
+Run as root on any Debian/Ubuntu Linux server:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/lucyna-aqu/mailbox-tunnel/main/scripts/install-node.sh | sudo bash
+```
+
+Paste your node's Web App URL (`/exec`) and `AUTH_KEY` when prompted. The script automatically downloads the latest release binary, runs `-mode keygen`, sets up a hardened `systemd` service, and prints your ready-to-share `mtn://...` node string.
+
+#### Option B: Docker Compose (For 1 GB+ VPS)
 
 ```bash
 git clone https://github.com/lucyna-aqu/mailbox-tunnel.git
@@ -118,7 +139,7 @@ curl http://127.0.0.1:7860
 
 By default, `docker-compose.yml` binds the status page to `127.0.0.1:7860` so your `mtn://` string is never exposed publicly. Set `STATUS_LISTEN=` in `.env` to disable it completely.
 
-#### Option B: Standalone Binary (Best for 512 MB / NAT VPS)
+#### Option C: Standalone Binary (Manual)
 
 The Go binary is statically linked (~15 MB) and uses under 50 MB RAM with zero Docker overhead:
 
@@ -157,8 +178,19 @@ Pass the resulting `mtn://...` string to clients via `-backup` (or in Desktop Se
 #### Hugging Face Spaces
 See [`huggingface/README.md`](huggingface/README.md) if deploying via Docker Spaces (`app_port: 7860` with `MAILBOX_DEPLOYMENT_ID`, `MAILBOX_AUTH_KEY`, and `MAILBOX_NODE_KEY` secrets). Note that Hugging Face free-tier policies may change over time.
 
-#### GitHub Actions Warning
-Do **not** run 24/7 chained tunnel nodes on GitHub Actions (`.github/workflows/node.yml` / `watchdog.yml`). Persistent proxy workloads violate GitHub's Acceptable Use Policies and can lead to account suspension. Use a VPS instead.
+#### GitHub Actions (Fork & Run)
+> **Warning:** Running 24/7 chained tunnel nodes on GitHub Actions violates GitHub's Acceptable Use Policies and can lead to account suspension. Use a VPS whenever possible.
+
+If you still want to test or run a temporary node via GitHub Actions:
+1. **Fork** this repository as a **Public** repo (free minutes + `watchdog.yml` enabled).
+2. Deploy a node [`apps_script/Code.gs`](apps_script/Code.gs) with a strong `AUTH_KEY` (32+ chars) and note its Deployment ID (between `/s/` and `/exec`).
+3. Run `./mailbox-tunnel -mode keygen` locally to generate a `node key` (private) and `public key`.
+4. Add 3 repository secrets under **Settings → Secrets and variables → Actions**:
+   - `MAILBOX_DEPLOYMENT_ID`
+   - `MAILBOX_AUTH_KEY`
+   - `MAILBOX_NODE_KEY` (the private `node key`)
+5. Go to **Actions → `tunnel node` → Run workflow** (`minutes: 350`, `chain: true`), and enable **`node watchdog`** if disabled.
+6. Build your shareable node string: `mtn://<MAILBOX_DEPLOYMENT_ID>/<MAILBOX_AUTH_KEY>#<PUBLIC_KEY>`.
 
 </details>
 

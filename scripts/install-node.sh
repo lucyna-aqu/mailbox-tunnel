@@ -29,10 +29,34 @@ chmod 700 "$CONFIG_DIR"
 
 ENV_FILE="${CONFIG_DIR}/node.env"
 if [ ! -f "$ENV_FILE" ]; then
-  read -rp "Apps Script Deployment ID (for node registration): " DEPLOYMENT_ID
-  read -rsp "Apps Script AUTH_KEY: " AUTH_KEY
+  read -rp "Apps Script Web App URL (ending in /exec) or Deployment ID: " RAW_INPUT
+  # Extract Deployment ID if the user pasted the full Google Apps Script URL
+  if [[ "$RAW_INPUT" =~ /macros/([^/]+/)?s/([A-Za-z0-9_-]{20,})/(exec|dev) ]]; then
+    if [ "${BASH_REMATCH[3]}" = "dev" ]; then
+      echo "Error: Please use the /exec deployment URL, not the /dev test URL."
+      exit 1
+    fi
+    DEPLOYMENT_ID="${BASH_REMATCH[2]}"
+  else
+    DEPLOYMENT_ID="$(echo "$RAW_INPUT" | tr -d '[:space:]')"
+  fi
+
+  if [ -z "$DEPLOYMENT_ID" ]; then
+    echo "Error: Deployment ID cannot be empty."
+    exit 1
+  fi
+
+  read -rsp "Apps Script AUTH_KEY (the exact value you set in Code.gs): " AUTH_KEY
   echo
-  NODE_KEY="$("${INSTALL_DIR}/mailbox-tunnel" -mode keygen | awk '/node key/{print $NF}')"
+  if [ -z "$AUTH_KEY" ]; then
+    echo "Error: AUTH_KEY cannot be empty for a node."
+    exit 1
+  fi
+
+  KEYGEN_OUT="$("${INSTALL_DIR}/mailbox-tunnel" -mode keygen)"
+  NODE_KEY="$(echo "$KEYGEN_OUT" | awk '/node key/{print $NF}')"
+  PUB_KEY="$(echo "$KEYGEN_OUT" | awk '/public key/{print $NF}')"
+
   cat > "$ENV_FILE" <<EOF
 MAILBOX_DEPLOYMENT_ID=${DEPLOYMENT_ID}
 MAILBOX_AUTH_KEY=${AUTH_KEY}
@@ -43,6 +67,8 @@ EOF
   echo "Saved node configuration to ${ENV_FILE}"
 else
   echo "Keeping existing ${ENV_FILE}"
+  # shellcheck disable=SC1090
+  source "$ENV_FILE"
 fi
 
 cat > "$SERVICE_FILE" <<EOF
@@ -70,5 +96,10 @@ systemctl daemon-reload
 systemctl enable --now mailbox-tunnel-node
 sleep 2
 echo ""
-echo "=== Node Status ==="
+echo "=== Node Status & Shareable mtn:// String ==="
 curl -s http://127.0.0.1:7860 || journalctl -u mailbox-tunnel-node -n 20 --no-pager
+if [ -n "${PUB_KEY:-}" ]; then
+  echo ""
+  echo "Share this mtn:// string with your users:"
+  echo "mtn://${DEPLOYMENT_ID}/${AUTH_KEY}#${PUB_KEY}"
+fi
