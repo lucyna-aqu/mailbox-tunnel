@@ -3,9 +3,8 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Go Version](https://img.shields.io/badge/Go-1.27+-00ADD8.svg)](go.mod)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android%20%7C%20Linux%20%7C%20Docker-brightgreen.svg)](#building-from-source)
-[![راهنمای فارسی](https://img.shields.io/badge/%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-Persian%20Guide-orange.svg)](README.fa.md)
 
-> **راهنمای فارسی:** برای مطالعهٔ مستندات کامل نصب و راه‌اندازی (کاربران ویندوز و اندروید، انتقال تنظیمات با `mtc://`، نصب خودکار روی VPS و راه‌اندازی در GitHub Actions) به [**README.fa.md**](README.fa.md) مراجعه کنید.
+🇺🇸 **English** &nbsp;|&nbsp; [🇮🇷 فارسی](README.fa.md)
 
 **A censorship-resistant TCP tunnel that uses Google Apps Script's `CacheService` as an encrypted, asynchronous mailbox.**
 

@@ -1,29 +1,20 @@
 <div dir="rtl">
 
-# Mailbox Tunnel — راهنمای جامع نصب و راه‌اندازی
+# Mailbox Tunnel
 
-[![English README](https://img.shields.io/badge/README-English-blue.svg)](README.md)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg)](LICENSE)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Go Version](https://img.shields.io/badge/Go-1.27+-00ADD8.svg)](go.mod)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android%20%7C%20Linux%20%7C%20Docker-brightgreen.svg)](README.md#building-from-source)
+
+[🇺🇸 English](README.md) &nbsp;|&nbsp; 🇮🇷 **فارسی**
 
 **Mailbox Tunnel** یک تانل TCP رمزنگاری‌شده و مقاوم در برابر محدودیت‌های شبکه است که از سرویس `CacheService` در **Google Apps Script** به‌عنوان بستر انتقال غیرمستقیم استفاده می‌کند. در این معماری، کلاینت و نود خروجی هیچ‌گونه اتصال مستقیمی با یکدیگر برقرار نمی‌کنند؛ در نتیجه کلاینت تنها به دسترسی به لبه‌های شبکه گوگل نیاز دارد و نود خروجی بدون نیاز به پورت باز، دامنه یا IPv4 عمومی قابل اجراست.
 
 ---
 
-## مفاهیم کلیدی پیش از شروع
-
-پیش از پیکربندی، آشنایی با تفاوت سه شناسهٔ اصلی زیر ضروری است:
-
-| شناسه | قالب | منبع تهیه | دامنهٔ اشتراک‌گذاری |
-| :--- | :--- | :--- | :--- |
-| **آدرس وب‌اپ گوگل (`/exec`)** | `https://script.google.com/macros/s/.../exec` | توسط هر کاربر در حساب گوگل شخصی ایجاد می‌شود | **کاملاً شخصی** (صرفاً برای راه‌اندازی دستگاه نخست) |
-| **نشانی نود (`mtn://`)** | `mtn://DEPLOYMENT_ID/AUTH_KEY#PUBLIC_KEY` | توسط مدیر سرور یا میزبان نود در اختیار کاربران قرار می‌گیرد | **قابل اشتراک** میان کاربران یک نود |
-| **کد پیکربندی (`mtc://`)** | `mtc://eyJkIjoi...` | پس از پیکربندی دستگاه اول از بخش تنظیمات برنامه استخراج می‌شود | **محرمانه و شخصی** (برای انتقال تنظیمات به دستگاه‌های دیگر خود کاربر) |
-
----
-
 ## بخش ۱: راهنمای اتصال کاربران (ویندوز و اندروید)
 
-برای برقراری اتصال، دو مورد مورد نیاز است: **نشانی وب‌اپ گوگل شخصی (`/exec`)** و **نشانی نود (`mtn://...`)**.
+برای برقراری اتصال، دو مورد مورد نیاز است: **نشانی وب‌اپ گوگل شخصی (`/exec`)** و **نشانی نود (`mtn://...`)** که از مدیر سرور یا میزبان نود دریافت می‌کنید.
 
 ### گام ۱: استقرار وب‌اپ گوگل شخصی
 1. وارد [script.google.com](https://script.google.com) شوید و گزینهٔ **New project** را انتخاب کنید.
@@ -37,7 +28,7 @@
 6. نشانی **Web app URL** را کپی کنید. این نشانی باید به `/exec` ختم شود (نشانی `/dev` صرفاً برای آزمایش است و کار نخواهد کرد).
 
 ### گام ۲: پیکربندی و اتصال در برنامه
-1. آخرین نسخهٔ برنامهٔ ویندوز (`mailbox-tunnel-desktop.exe`) یا اندروید (`mailbox-tunnel.apk`) را از صفحهٔ [Releases](https://github.com/lucyna-aqu/mailbox-tunnel/releases) دریافت کنید.
+1. آخرین نسخهٔ برنامهٔ ویندوز (`mailbox-tunnel-desktop-windows-amd64.exe`) یا اندروید (`mailbox-tunnel-android.apk`) را از صفحهٔ [Releases](https://github.com/lucyna-aqu/mailbox-tunnel/releases) دریافت کنید.
 2. در فیلد نخست **آدرس وب‌اپ گوگل (`/exec`)** و در فیلد دوم **نشانی نود (`mtn://...`)** را وارد و ذخیره کنید.
 3. گزینهٔ **Connect (اتصال)** را انتخاب نمایید.
 
@@ -145,7 +136,13 @@ mtn://<MAILBOX_DEPLOYMENT_ID>/<MAILBOX_AUTH_KEY>#<PUBLIC_KEY>
 
 ---
 
-## عیب‌یابی خطاهای رایج
+## مرجع شناسه‌ها و عیب‌یابی رایج
+
+| شناسه | قالب | کاربرد و دامنهٔ اشتراک‌گذاری |
+| :--- | :--- | :--- |
+| **آدرس وب‌اپ گوگل (`/exec`)** | `https://script.google.com/macros/s/.../exec` | شخصی — برای راه‌اندازی دستگاه نخست |
+| **نشانی نود (`mtn://`)** | `mtn://DEPLOYMENT_ID/AUTH_KEY#PUBLIC_KEY` | قابل اشتراک میان کاربران یک نود |
+| **کد پیکربندی (`mtc://`)** | `mtc://eyJkIjoi...` | محرمانه و شخصی — برای انتقال تنظیمات از دستگاه اول به دستگاه دوم |
 
 - **خطای `This mailbox already belongs to another device`:** برای دستگاه دوم از کد `mtc://` دستگاه اول استفاده کنید، یا جهت آزادسازی وب‌اپ، تابع `forgetKey` را در ویرایشگر `script.google.com` اجرا نمایید.
 - **خطای `bind: access permissions` روی پورت `1080` در ویندوز:** در برخی سیستم‌ها سرویس Hyper-V بازهٔ پورت `1080` را رزرو می‌کند. در حالت CLI از پورت جایگزین (مانند `-listen 127.0.0.1:10808`) استفاده نمایید.
